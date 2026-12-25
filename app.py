@@ -1,8 +1,10 @@
 import os
 import gradio as gr
+from fastapi import FastAPI
+from fastapi.staticfiles import StaticFiles
+import uvicorn
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-gr.set_static_paths(paths=[BASE_DIR])
 
 CSS = """
 .cam-box { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px; }
@@ -16,7 +18,7 @@ CSS = """
 HEAD = """
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-<script defer src="/gradio_api/file=app.js"></script>
+<script defer src="/assets/app.js"></script>
 """
 
 with gr.Blocks(title="Перекладач УЖМ") as demo:
@@ -42,11 +44,9 @@ with gr.Blocks(title="Перекладач УЖМ") as demo:
                 interactive=False
             )
 
+app = FastAPI()
+app.mount("/assets", StaticFiles(directory=BASE_DIR), name="assets")
+app = gr.mount_gradio_app(app, demo, path="/", css=CSS, head=HEAD)
+
 if __name__ == "__main__":
-    demo.launch(
-        server_name="0.0.0.0",
-        server_port=int(os.environ.get("PORT", 7860)),
-        css=CSS,
-        head=HEAD,
-        allowed_paths=[BASE_DIR]
-    )
+    uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 7860)))

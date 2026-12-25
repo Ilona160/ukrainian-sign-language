@@ -167,7 +167,7 @@ async function init() {
       return;
     }
 
-    classifier = await tf.loadLayersModel('/gradio_api/file=my_model.json');
+    classifier = await tf.loadLayersModel('/assets/my_model.json');
     statusEl.textContent = 'Готово до роботи.';
   } catch (err) {
     statusEl.textContent = `Помилка: ${err.message}`;
