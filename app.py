@@ -18,10 +18,11 @@ CSS = """
 HEAD = """
 <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
 <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-<script defer src="/assets/app.js"></script>
+<script defer src="/files/app.js"></script>
 """
 
 with gr.Blocks(title="Перекладач УЖМ") as demo:
+    gr.HTML(f"<style>{CSS}</style>{HEAD}")
     gr.Markdown("## Перекладач української жестової мови (УЖМ)")
     gr.Markdown("Покажіть жест перед камерою, орієнтуючись на пам'ятку праворуч.")
 
@@ -45,8 +46,8 @@ with gr.Blocks(title="Перекладач УЖМ") as demo:
             )
 
 app = FastAPI()
-app.mount("/assets", StaticFiles(directory=BASE_DIR), name="assets")
-app = gr.mount_gradio_app(app, demo, path="/", css=CSS, head=HEAD)
+app.mount("/files", StaticFiles(directory=BASE_DIR), name="files")
+app = gr.mount_gradio_app(app, demo, path="/")
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 7860)))
