@@ -15,13 +15,27 @@ CSS = """
 #confidence { font-size: 0.85rem; color: #ea580c; margin-top: 4px; }
 """
 
-HEAD = """
-<script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
-<script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
-<script defer src="/files/app.js"></script>
+LOADER_JS = """
+() => {
+  if (window.__uslLoaded) return;
+  window.__uslLoaded = true;
+  const load = (src) => new Promise((res, rej) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.crossOrigin = 'anonymous';
+    s.onload = res;
+    s.onerror = rej;
+    document.head.appendChild(s);
+  });
+  (async () => {
+    await load('https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js');
+    await load('https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js');
+    await load('/files/app.js');
+  })();
+}
 """
 
-with gr.Blocks(title="Перекладач УЖМ", css=CSS, head=HEAD) as demo:
+with gr.Blocks(title="Перекладач УЖМ") as demo:
     gr.Markdown("## Перекладач української жестової мови (УЖМ)")
     gr.Markdown("Покажіть жест перед камерою, орієнтуючись на пам'ятку праворуч.")
 
@@ -44,9 +58,11 @@ with gr.Blocks(title="Перекладач УЖМ", css=CSS, head=HEAD) as demo:
                 interactive=False
             )
 
+    demo.load(None, None, None, js=LOADER_JS)
+
 app = FastAPI()
 app.mount("/files", StaticFiles(directory=BASE_DIR), name="files")
-app = gr.mount_gradio_app(app, demo, path="/")
+app = gr.mount_gradio_app(app, demo, path="/", css=CSS)
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 7860)))
