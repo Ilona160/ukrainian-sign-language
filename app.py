@@ -21,8 +21,7 @@ HEAD = """
 <script defer src="/files/app.js"></script>
 """
 
-with gr.Blocks(title="Перекладач УЖМ") as demo:
-    gr.HTML(f"<style>{CSS}</style>{HEAD}")
+with gr.Blocks(title="Перекладач УЖМ", css=CSS, head=HEAD) as demo:
     gr.Markdown("## Перекладач української жестової мови (УЖМ)")
     gr.Markdown("Покажіть жест перед камерою, орієнтуючись на пам'ятку праворуч.")
 
