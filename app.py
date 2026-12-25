@@ -2,6 +2,7 @@ import os
 import gradio as gr
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+gr.set_static_paths(paths=[BASE_DIR])
 
 CSS = """
 .cam-box { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px; }
