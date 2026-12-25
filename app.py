@@ -44,7 +44,7 @@ with gr.Blocks(title="Перекладач УЖМ") as demo:
             gr.HTML("""
             <div class="cam-box">
               <div id="status">Запуск камери та MediaPipe Hands...</div>
-              <video id="wc" autoplay playsinline muted width="260" height="260"></video>
+              <video id="wc" autoplay playsinline muted></video>
               <div class="pred-box">
                 <div id="prediction">Покажіть руку в кадр</div>
                 <div id="confidence"></div>
@@ -60,9 +60,9 @@ with gr.Blocks(title="Перекладач УЖМ") as demo:
 
     demo.load(None, None, None, js=LOADER_JS)
 
-app = FastAPI()
-app.mount("/files", StaticFiles(directory=BASE_DIR), name="files")
-app = gr.mount_gradio_app(app, demo, path="/", css=CSS)
+fastapi_app = FastAPI()
+fastapi_app.mount("/files", StaticFiles(directory=BASE_DIR), name="files")
+app = gr.mount_gradio_app(fastapi_app, demo, path="/", css=CSS)
 
 if __name__ == "__main__":
     uvicorn.run(app, host="0.0.0.0", port=int(os.environ.get("PORT", 7860)))
