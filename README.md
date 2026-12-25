@@ -14,7 +14,3 @@
 - `alphabet.png` — візуальна пам'ятка жестів для користувача
 - `my_model.json`, `my_model.weights.bin` — архітектура та ваги навченої нейромережі
 
-## Запуск локально
-```bash
-pip install -r requirements.txt
-python app.py
