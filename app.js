@@ -57,7 +57,7 @@ async function init() {
     });
     hands.onResults(onResults);
 
-    classifier = await tf.loadLayersModel('/files/my_model.json');
+    classifier = await tf.loadLayersModel('/files/model/my_model.json');
     statusEl.textContent = 'Готово до роботи.';
 
     const frameLoop = async () => {
